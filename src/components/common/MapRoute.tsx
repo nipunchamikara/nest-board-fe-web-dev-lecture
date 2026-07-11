@@ -8,7 +8,7 @@ export function MapRoute() {
     <RemoteErrorBoundary name="Map module">
       <Suspense
         fallback={
-          <div className="text-muted-foreground px-8 py-10">
+          <div className="px-8 py-10 text-muted-foreground">
             Loading map module…
           </div>
         }

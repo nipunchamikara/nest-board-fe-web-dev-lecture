@@ -30,14 +30,14 @@ export class RemoteErrorBoundary extends Component<Props, State> {
         <h2 className="text-xl font-semibold">
           {this.props.name} is unavailable
         </h2>
-        <p className="text-muted-foreground max-w-md text-sm">
+        <p className="max-w-md text-sm text-muted-foreground">
           We couldn't load this module. The service may be offline or still
           starting up. Once it's back, reload the page to try again.
         </p>
         <button
           type="button"
           onClick={this.handleReload}
-          className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
           Reload page
         </button>

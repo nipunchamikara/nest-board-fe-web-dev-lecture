@@ -75,7 +75,7 @@ export function AdminDashboard() {
   } = useProperties()
   const propertyIds = useMemo(
     () => properties?.map((p) => p.id) ?? [],
-    [properties],
+    [properties]
   )
 
   const detailQueries = useQueries({
@@ -99,8 +99,8 @@ export function AdminDashboard() {
       : roomsLoading
         ? null
         : detailQueries.reduce(
-            (sum, q) => sum + (q.data?.rooms?.length ?? 0),
-            0,
+            (sum, q) => sum + (q.data?.roomTypes?.length ?? 0),
+            0
           )
 
   return (
