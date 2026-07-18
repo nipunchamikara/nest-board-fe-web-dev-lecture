@@ -9,11 +9,11 @@ import { ClerkProvider } from "@clerk/react"
 const queryClient = new QueryClient()
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
-// if (!clerkPubKey) {
-//   throw new Error(
-//     "CLERK_PUBLISHABLE_KEY is not defined in environment variables"
-//   )
-// }
+if (!clerkPubKey) {
+  throw new Error(
+    "CLERK_PUBLISHABLE_KEY is not defined in environment variables"
+  )
+}
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
