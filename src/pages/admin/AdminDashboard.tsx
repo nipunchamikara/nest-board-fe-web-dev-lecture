@@ -1,9 +1,10 @@
-import { useUser } from "@clerk/react"
 import { useQueries } from "@tanstack/react-query"
 import { Building2, House, TrendingUp } from "lucide-react"
 import { type ReactNode, useMemo } from "react"
 import { fetchPropertyDetail } from "@/api/properties"
 import { useProperties } from "@/hooks/useProperties"
+import { useAuth } from "@/components/auth/AuthProvider"
+import { AdminPropertyManager } from "./components/AdminPropertyManager"
 
 function formatTodayLong(): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -60,13 +61,8 @@ function StatCard({
 }
 
 export function AdminDashboard() {
-  const { user } = useUser()
-  const displayName =
-    user?.firstName ??
-    user?.fullName ??
-    user?.username ??
-    user?.primaryEmailAddress?.emailAddress ??
-    "there"
+  const { user } = useAuth()
+  const displayName = user?.displayName ?? "there"
 
   const {
     data: properties,
@@ -116,26 +112,31 @@ export function AdminDashboard() {
             Could not load property stats. Check that the API is running.
           </p>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            <StatCard
-              icon={<Building2 className="h-5 w-5 text-teal-600" />}
-              iconWrapClassName="bg-teal-100"
-              trend="+1"
-              value={propertiesLoading ? null : totalProperties}
-              label="Total Properties"
-              timeframe="this quarter"
-              loading={propertiesLoading}
-            />
-            <StatCard
-              icon={<House className="h-5 w-5 text-purple-600" />}
-              iconWrapClassName="bg-purple-100"
-              trend="+4"
-              value={totalRooms}
-              label="Total Rooms"
-              timeframe="from last month"
-              loading={propertiesLoading || roomsLoading}
-            />
-          </div>
+          <>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              <StatCard
+                icon={<Building2 className="h-5 w-5 text-teal-600" />}
+                iconWrapClassName="bg-teal-100"
+                trend="+1"
+                value={propertiesLoading ? null : totalProperties}
+                label="Total Properties"
+                timeframe="this quarter"
+                loading={propertiesLoading}
+              />
+              <StatCard
+                icon={<House className="h-5 w-5 text-purple-600" />}
+                iconWrapClassName="bg-purple-100"
+                trend="+4"
+                value={totalRooms}
+                label="Total Rooms"
+                timeframe="from last month"
+                loading={propertiesLoading || roomsLoading}
+              />
+            </div>
+            <div className="mt-10">
+              <AdminPropertyManager />
+            </div>
+          </>
         )}
       </div>
     </div>

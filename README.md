@@ -38,7 +38,6 @@ Here’s a polished and more structured version of your README.md with better re
   - **TanStack Query** – For data fetching, caching, and server state management.
   - **Zustand** – Global state management solution for React.
   - **React Router** – Handles client-side routing.
-  - **Clerk** – Authentication and authorization management for user login and roles.
 
 - **Backend**:
   - **Node.js** – Runtime environment for the backend server.
